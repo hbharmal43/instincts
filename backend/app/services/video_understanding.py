@@ -32,7 +32,10 @@ async def understand_video(*, video_path: Path, settings: Settings) -> str:
 
     logger.info(f"Video format: {video_format}")
 
-    # Build message with video input using OpenRouter's format for Gemini
+    # Build message with video input using OpenRouter's data URL format for Gemini
+    # Construct a data URL for the base64-encoded video
+    video_data_url = f"data:video/{video_format};base64,{encoded_video}"
+
     content = [
         {
             "type": "text",
@@ -50,10 +53,9 @@ async def understand_video(*, video_path: Path, settings: Settings) -> str:
             ),
         },
         {
-            "type": "input_video",
-            "input_video": {
-                "data": encoded_video,
-                "format": video_format,
+            "type": "image_url",
+            "image_url": {
+                "url": video_data_url,
             },
         },
     ]

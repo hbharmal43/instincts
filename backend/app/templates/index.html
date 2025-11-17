@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instincts AI</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero">
+        <h1>Instincts AI</h1>
+        <p>Upload a video/audio file and add your comment to test the fact-checking engine.</p>
+      </section>
+
+      <section class="card">
+        <form id="analyze-form" enctype="multipart/form-data">
+          <label for="video-upload">Upload Video/Audio File</label>
+          <input type="file" id="video-upload" name="upload" accept="video/*,audio/*" required />
+
+          <label for="comment">Your Comment (optional)</label>
+          <textarea
+            id="comment"
+            name="comment"
+            placeholder="e.g., @instinc_ai is this correct?"
+            rows="3"
+          ></textarea>
+
+          <button type="submit">Fact Check</button>
+          <p class="disclaimer">
+            This is an AI-assisted fact check. It may be incomplete. Do not treat this as medical,
+            legal, or financial advice.
+          </p>
+        </form>
+      </section>
+
+      <section id="results" class="card hidden">
+        <h2>Fact Check Results</h2>
+
+        <div id="instagram-reply" class="instagram-reply-box hidden">
+          <h3>📱 Instagram Reply</h3>
+          <p id="instagram-reply-text"></p>
+          <button id="copy-reply-btn" class="copy-btn">Copy to Clipboard</button>
+        </div>
+
+        <details class="details-section">
+          <summary>📊 Detailed Analysis</summary>
+          <div id="video-summary"></div>
+          <div id="claims"></div>
+        </details>
+      </section>
+
+      <section id="error-banner" class="card error hidden"></section>
+    </main>
+    <script src="/static/app.js" type="module"></script>
+  </body>
+</html>
